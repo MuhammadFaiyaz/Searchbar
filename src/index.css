@@ -1,1 +1,77 @@
 @import "tailwindcss";
+
+
+:root {
+  --bg-deep: #05060f;
+  --bg-navy: #0b0f2e;
+  --bg-indigo: #1a1352;
+  --bg-violet: #2e1a6b;
+  --bg-accent: #4c2a9e;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  color: #e6e6f5;
+  background: radial-gradient(
+      circle at 20% 20%,
+      rgba(76, 42, 158, 0.35),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 80% 0%,
+      rgba(46, 26, 107, 0.4),
+      transparent 50%
+    ),
+    linear-gradient(
+      160deg,
+      var(--bg-deep) 0%,
+      var(--bg-navy) 35%,
+      var(--bg-indigo) 65%,
+      var(--bg-violet) 100%
+    );
+  background-attachment: fixed;
+  background-size: cover;
+  min-height: 100vh;
+}
+
+/* subtle animated sheen for a premium feel */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(140, 110, 255, 0.05) 40%,
+    transparent 60%
+  );
+  background-size: 200% 200%;
+  animation: sheenMove 12s ease-in-out infinite;
+  z-index: 0;
+}
+
+@keyframes sheenMove {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+#root,
+#__next {
+  position: relative;
+  z-index: 1;
+}
