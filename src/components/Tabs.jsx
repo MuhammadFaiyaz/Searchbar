@@ -8,6 +8,9 @@ const Tabs = () => {
   const dispatch = useDispatch();
   const activeTab = useSelector((state) => state.search.activeTab);
 
+  const searched = useSelector((state) => state.search.isSearched);
+  if (!searched) return null;
+
   return (
     <div className="flex justify-center gap-2 mt-4">
       {tabs.map(function (elem, idx) {

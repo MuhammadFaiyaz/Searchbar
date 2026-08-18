@@ -8,6 +8,7 @@ export const searchSlice = createSlice({
         results: [],
         loading: false,
         error: null,
+        isSearched: false,
 
     },
     reducers: {
@@ -25,11 +26,14 @@ export const searchSlice = createSlice({
             state.error = actions.payload
             state.loading = false
         },
-        clearResults(state){
+        clearResults(state) {
             state.results = []
+        },
+        setSearched(state, actions) {
+            state.isSearched = actions.payload
         }
     }
 })
 
-export const { setQuery, setActiveTab, setResults, setLoading, setError,clearResults } = searchSlice.actions;
+export const { setQuery, setActiveTab, setResults, setLoading, setError, clearResults, setSearched } = searchSlice.actions;
 export default searchSlice.reducer
